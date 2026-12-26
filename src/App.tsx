@@ -3,8 +3,10 @@ import {
   siCss,
   siGraphql,
   siJavascript,
+  siMysql,
   siNextdotjs,
   siPhp,
+  siPostgresql,
   siReact,
   siSass,
   siStorybook,
@@ -29,6 +31,8 @@ const stack = [
   ["Bootstrap JS", siBootstrap],
   ["Next.js", siNextdotjs],
   ["GraphQL", siGraphql],
+  ["PostgreSQL", siPostgresql],
+  ["MySQL", siMysql],
   ["Storybook", siStorybook],
 ] as const;
 
