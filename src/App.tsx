@@ -1,8 +1,36 @@
+import {
+  siBootstrap,
+  siCss,
+  siGraphql,
+  siJavascript,
+  siNextdotjs,
+  siPhp,
+  siReact,
+  siSass,
+  siStorybook,
+  siTailwindcss,
+  siTypescript,
+  siVite,
+} from "simple-icons";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { needs, type Project } from "@/work";
+import { projects, type Project } from "@/work";
 
 const email = "mailto:Edwinx.naranjo@gmail.com?subject=Project%20enquiry";
+
+const stack = [
+  ["PHP", siPhp],
+  ["JavaScript", siJavascript],
+  ["TypeScript", siTypescript],
+  ["React", siReact],
+  ["Vite", siVite],
+  ["Tailwind CSS", siTailwindcss],
+  ["CSS", siCss],
+  ["SCSS", siSass],
+  ["Bootstrap JS", siBootstrap],
+  ["Next.js", siNextdotjs],
+  ["GraphQL", siGraphql],
+  ["Storybook", siStorybook],
+] as const;
 
 const history = [
   ["Digital Marketing Front End Specialist", "Dassault Systèmes", "2025"],
@@ -16,13 +44,13 @@ function Work({ project, featured }: { project: Project; featured: boolean }) {
     <article
       className={
         featured
-          ? "rounded-2xl bg-primary p-6 text-primary-foreground sm:col-span-2 sm:p-10"
+          ? "rounded-2xl bg-primary p-6 text-primary-foreground sm:p-10"
           : "rounded-xl bg-muted p-6"
       }
     >
       <p className="text-sm">{project.context}</p>
       <h3
-        className={`mt-1 font-heading font-bold text-balance ${featured ? "text-3xl sm:text-5xl" : "text-xl"}`}
+        className={`mt-1 font-heading font-bold text-balance ${featured ? "text-3xl sm:text-4xl" : "text-xl"}`}
       >
         {project.title}
       </h3>
@@ -39,60 +67,58 @@ function Work({ project, featured }: { project: Project; featured: boolean }) {
 
 function App() {
   return (
-    <div className="mx-auto max-w-5xl px-5 sm:px-8">
-      <header className="flex items-center justify-between gap-4 py-5">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <header className="flex flex-col gap-6 py-10 lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:py-16">
         <p className="font-heading text-lg font-bold">Edwin Naranjo</p>
-        <Button asChild size="lg">
-          <a href={email}>Email me</a>
-        </Button>
+        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-balance xl:text-5xl">
+          Software engineer helping businesses grow and scale with AI
+        </h1>
+        <p className="max-w-prose text-lg text-muted-foreground">
+          I bring full-stack experience, from APIs to the screens your customers
+          use. I build web apps and online stores, and improve search and
+          accessibility.
+        </p>
+        <div className="flex flex-wrap gap-3 lg:mt-auto">
+          <Button asChild size="lg">
+            <a href={email}>Email me</a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href="https://www.linkedin.com/in/edwinnaranjo">LinkedIn</a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href="https://github.com/ENaranjo95">GitHub</a>
+          </Button>
+        </div>
       </header>
 
-      <main>
-        <section className="pt-10 pb-20 sm:pt-20">
-          <h1 className="max-w-3xl font-heading text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
-            Software engineer helping businesses grow and scale with AI
-          </h1>
-          <p className="mt-5 max-w-prose text-lg text-muted-foreground">
-            I bring full-stack experience, from APIs to the screens your
-            customers use. What do you need help with?
-          </p>
-
-          <Tabs defaultValue={needs[0].id} className="mt-10 gap-8">
-            <TabsList
-              aria-label="What you need"
-              className="h-auto! w-full flex-col justify-start gap-2 bg-transparent p-0 sm:flex-row"
-            >
-              {needs.map((need) => (
-                <TabsTrigger
-                  key={need.id}
-                  value={need.id}
-                  className="h-auto w-full flex-none rounded-full border border-border px-5 py-3 text-base sm:w-auto data-active:bg-foreground data-active:text-background"
-                >
-                  {need.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-
-            {needs.map((need) => (
-              <TabsContent key={need.id} value={need.id}>
-                <p className="mb-5 text-lg text-muted-foreground">
-                  {need.pitch}
-                </p>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {need.projects.map((project, i) => (
-                    <Work
-                      key={project.title}
-                      project={project}
-                      featured={i === 0}
-                    />
-                  ))}
-                </div>
-              </TabsContent>
-            ))}
-          </Tabs>
+      <main className="pb-16 lg:py-16">
+        <section className="flex flex-col gap-4">
+          <h2 className="font-heading text-3xl font-bold">Work</h2>
+          {projects.map((project, i) => (
+            <Work key={project.title} project={project} featured={i === 0} />
+          ))}
         </section>
 
-        <section className="border-t py-16">
+        <section className="mt-16 border-t pt-16">
+          <h2 className="font-heading text-3xl font-bold">Tech stack</h2>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {stack.map(([name, icon]) => (
+              <li key={name} className="flex items-center gap-3">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="size-6 shrink-0"
+                  fill={`#${icon.hex}`}
+                >
+                  <path d={icon.path} />
+                </svg>
+                {name}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-16 border-t pt-16">
           <h2 className="font-heading text-3xl font-bold">Background</h2>
           <ul className="mt-6 flex flex-col gap-4">
             {history.map(([role, company, years]) => (
@@ -111,23 +137,6 @@ function App() {
           </ul>
         </section>
       </main>
-
-      <footer className="border-t py-16">
-        <h2 className="font-heading text-3xl font-bold text-balance">
-          Tell me about your project
-        </h2>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button asChild size="lg">
-            <a href={email}>Email me</a>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href="https://www.linkedin.com/in/edwinnaranjo">LinkedIn</a>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href="https://github.com/ENaranjo95">GitHub</a>
-          </Button>
-        </div>
-      </footer>
     </div>
   );
 }
