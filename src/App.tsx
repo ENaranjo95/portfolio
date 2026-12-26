@@ -14,6 +14,7 @@ import {
   siTypescript,
   siVite,
 } from "simple-icons";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { projects, type Project } from "@/work";
 
@@ -73,7 +74,10 @@ function App() {
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-16">
       <header className="flex flex-col gap-6 py-10 lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:py-16">
-        <p className="font-heading text-lg font-bold">Edwin Naranjo</p>
+        <div className="flex items-center justify-between gap-4">
+          <p className="font-heading text-lg font-bold">Edwin Naranjo</p>
+          <ThemeToggle />
+        </div>
         <h1 className="font-heading text-4xl font-extrabold tracking-tight text-balance xl:text-5xl">
           Software engineer helping businesses grow and scale with AI
         </h1>
@@ -112,7 +116,7 @@ function App() {
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   className="size-6 shrink-0"
-                  fill={`#${icon.hex}`}
+                  fill={icon.hex === "000000" ? "currentColor" : `#${icon.hex}`}
                 >
                   <path d={icon.path} />
                 </svg>
