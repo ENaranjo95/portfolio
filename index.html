@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%232440e6'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // apply the theme before first paint to avoid a flash
+      let theme;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch {
+        // storage blocked: follow the system setting
+      }
+      document.documentElement.classList.toggle(
+        "dark",
+        theme
+          ? theme === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches,
+      );
+    </script>
     <title>Edwin Naranjo, software engineer</title>
     <meta name="description" content="Full-stack software engineer helping businesses grow and scale with AI." />
   </head>
