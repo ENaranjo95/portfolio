@@ -60,7 +60,7 @@ function Work({ project, featured }: { project: Project; featured: boolean }) {
         {project.title}
       </h3>
       <p className="mt-3 max-w-prose text-base">{project.summary}</p>
-      <p className="mt-4 text-sm font-semibold">{project.tools}</p>
+      <p className="mt-4 font-mono text-sm font-medium">{project.tools}</p>
       {project.link && (
         <a className="mt-3 inline-block text-sm underline" href={project.link}>
           View the code on GitHub
@@ -137,7 +137,7 @@ function App() {
                 <span>
                   <strong>{company}</strong>, {role}
                 </span>
-                <span className="text-muted-foreground tabular-nums">
+                <span className="font-mono text-muted-foreground tabular-nums">
                   {years}
                 </span>
               </li>
