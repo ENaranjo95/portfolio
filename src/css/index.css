@@ -8,6 +8,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    --breakpoint-md: 50rem; /* 800px; Tailwind's default is 768px */
     --font-heading: 'IBM Plex Sans Condensed', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
     --font-sans: 'IBM Plex Sans Variable', sans-serif;
