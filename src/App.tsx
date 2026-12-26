@@ -50,7 +50,7 @@ function Work({ project, featured }: { project: Project; featured: boolean }) {
       className={
         featured
           ? "rounded-2xl bg-primary p-6 text-primary-foreground sm:p-10"
-          : "rounded-xl bg-muted p-6"
+          : "rounded-xl bg-card p-6 text-card-foreground"
       }
     >
       <p className="text-sm">{project.context}</p>
