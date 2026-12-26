@@ -1,41 +1,11 @@
-import {
-  siBootstrap,
-  siCss,
-  siGraphql,
-  siJavascript,
-  siMysql,
-  siNextdotjs,
-  siPhp,
-  siPostgresql,
-  siReact,
-  siSass,
-  siStorybook,
-  siTailwindcss,
-  siTypescript,
-  siVite,
-} from "simple-icons";
+import { useState } from "react";
+import { AiServices } from "@/components/ai-services";
+import { TechStack } from "@/components/tech-stack";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { projects, type Project } from "@/work";
 
 const email = "mailto:Edwinx.naranjo@gmail.com?subject=Project%20enquiry";
-
-const stack = [
-  ["PHP", siPhp],
-  ["JavaScript", siJavascript],
-  ["TypeScript", siTypescript],
-  ["React", siReact],
-  ["Vite", siVite],
-  ["Tailwind CSS", siTailwindcss],
-  ["CSS", siCss],
-  ["SCSS", siSass],
-  ["Bootstrap JS", siBootstrap],
-  ["Next.js", siNextdotjs],
-  ["GraphQL", siGraphql],
-  ["PostgreSQL", siPostgresql],
-  ["MySQL", siMysql],
-  ["Storybook", siStorybook],
-] as const;
 
 const history = [
   ["Digital Marketing Front End Specialist", "Dassault Systèmes", "2025"],
@@ -71,6 +41,17 @@ function Work({ project, featured }: { project: Project; featured: boolean }) {
 }
 
 function App() {
+  const [tech, setTech] = useState<string | null>(null);
+  const shown = tech
+    ? projects.filter((project) => project.tools.split(", ").includes(tech))
+    : projects;
+
+  // the stack sits below the work list, so bring the filtered list into view
+  function selectTech(name: string | null) {
+    setTech(name);
+    if (name) document.getElementById("work")?.scrollIntoView();
+  }
+
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[2fr_3fr] lg:gap-16">
       <header className="flex flex-col gap-6 py-10 lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:py-16">
@@ -100,31 +81,24 @@ function App() {
       </header>
 
       <main className="pb-16 lg:py-16">
-        <section className="flex flex-col gap-4">
+        <AiServices />
+
+        <section id="work" className="flex flex-col gap-4">
           <h2 className="font-heading text-3xl font-bold">Work</h2>
-          {projects.map((project, i) => (
+          {tech && (
+            <div className="flex flex-wrap items-center gap-3">
+              <p role="status">Showing projects that use {tech}</p>
+              <Button variant="outline" onClick={() => setTech(null)}>
+                Show all
+              </Button>
+            </div>
+          )}
+          {shown.map((project, i) => (
             <Work key={project.title} project={project} featured={i === 0} />
           ))}
         </section>
 
-        <section className="mt-16 border-t pt-16">
-          <h2 className="font-heading text-3xl font-bold">Tech stack</h2>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {stack.map(([name, icon]) => (
-              <li key={name} className="flex items-center gap-3">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="size-6 shrink-0"
-                  fill={icon.hex === "000000" ? "currentColor" : `#${icon.hex}`}
-                >
-                  <path d={icon.path} />
-                </svg>
-                {name}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <TechStack selected={tech} onSelect={selectTech} />
 
         <section className="mt-16 border-t pt-16">
           <h2 className="font-heading text-3xl font-bold">Background</h2>
